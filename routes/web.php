@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\StatisticsController;
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Middleware\AdminWebMiddleware;
+use Illuminate\Support\Facades\Artisan;
 
 Route::get('/', function () {
     return redirect('admin/login');
@@ -75,5 +76,27 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
         Route::put('/settings/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile');
         Route::put('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password');
+    });
+});
+
+Route::prefix('artisan')->group(function () {
+    Route::get('/storage-link', function () {
+        Artisan::call('storage:link');
+        return 'Storage link berhasil dibuat:<br>' . nl2br(Artisan::output());
+    });
+
+    Route::get('/clear-cache', function () {
+        Artisan::call('optimize:clear');
+        return 'Semua cache berhasil dibersihkan:<br>' . nl2br(Artisan::output());
+    });
+
+    Route::get('/migrate', function () {
+        Artisan::call('migrate', ['--force' => true]);
+        return 'Migrasi database selesai:<br>' . nl2br(Artisan::output());
+    });
+
+    Route::get('/passport-install', function () {
+        Artisan::call('passport:install', ['--force' => true]);
+        return 'Passport install selesai:<br>' . nl2br(Artisan::output());
     });
 });
