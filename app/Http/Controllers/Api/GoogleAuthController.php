@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 class GoogleAuthController extends Controller
@@ -36,7 +35,7 @@ class GoogleAuthController extends Controller
                     'email' => $googleUser->getEmail(),
                     'google_id' => $googleUser->getId(),
                     // 'photo' => $googleUser->getAvatar(),
-                    'password' => Hash::make(Str::random(16)),
+                    'password' => Hash::make('secret123'),
                     'email_verified_at' => now(),
                 ]);
             } else {

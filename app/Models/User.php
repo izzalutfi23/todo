@@ -15,7 +15,7 @@ use Laravel\Passport\HasApiTokens;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-#[Fillable(['name', 'email', 'password', 'google_id', 'photo', 'jobdesc', 'phone', 'role'])]
+#[Fillable(['name', 'email', 'password', 'google_id', 'photo', 'jobdesc', 'phone', 'role', 'email_verified_at'])]
 #[Hidden(['password', 'remember_token', 'role'])]
 class User extends Authenticatable implements MustVerifyEmail
 {

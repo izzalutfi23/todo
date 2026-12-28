@@ -22,7 +22,7 @@ Cek setelah deploy: `php artisan migrate:status`, `php artisan route:list`, buka
 
 - **Jangan jalankan `passport:install`** — migration OAuth sudah ada di `database/migrations/`; `passport:install` akan publish ulang migration dengan tanggal baru (bisa error tabel sudah ada) dan minta konfirmasi interaktif.
 - **Tidak perlu `npm` / `npm run build`** — admin views pakai Tailwind via CDN; `@vite` hanya di `welcome.blade.php` (tidak dipakai).
-- Admin default `AdminSeeder`: `admin@example.com` / `password123` — jangan diluncurkan apa adanya; ganti password setelah seed, atau buat admin manual.
+- Admin default `AdminSeeder`: `admin@example.com` / `secret123` — jangan diluncurkan apa adanya; ganti password setelah seed, atau buat admin manual.
 - Queue tidak dipakai (`ShouldQueue` tidak ada di `app/`); tidak ada scheduler di `routes/console.php`.
 
 ## `.env` yang diganti
