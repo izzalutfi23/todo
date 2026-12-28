@@ -31,7 +31,7 @@ Cek setelah deploy: `php artisan migrate:status`, `php artisan route:list`, buka
 | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `APP_ENV`                                                                                              | `production`                                                                                                                            |
 | `APP_DEBUG`                                                                                            | `false`                                                                                                                                 |
-| `APP_URL`                                                                                              | `https://domain-production` (dipakai link verifikasi email, reset password, URL foto `asset('storage/...')`)                            |
+| `APP_URL`                                                                                              | `https://domain-production` (dipakai link verifikasi email dan reset password)                                                          |
 | `APP_NAME`                                                                                             | nama app                                                                                                                                |
 | `APP_KEY`                                                                                              | `php artisan key:generate --force` (atau samakan dengan lokal jika data terenkripsi ikut di-copy)                                       |
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD`                                              | kredensial DB production                                                                                                                |
@@ -41,6 +41,12 @@ Cek setelah deploy: `php artisan migrate:status`, `php artisan route:list`, buka
 | `LOG_LEVEL`                                                                                            | `error` atau `warning`                                                                                                                  |
 | `SESSION_SECURE_COOKIE`                                                                                | `true` kalau HTTPS                                                                                                                      |
 | `QUEUE_CONNECTION`                                                                                     | `sync` (atau tetap `database` tapi worker tidak perlu)                                                                                  |
+| `MEDIA_DISK`                                                                                           | `s3` — disk untuk upload foto profil (Backblaze B2 / S3 compatible, bucket privat)                                                      |
+| `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`                                                          | keyID / applicationKey dari Backblaze B2 Application Key (bukan master key)                                                             |
+| `AWS_DEFAULT_REGION`                                                                                   | region bucket B2, contoh `us-east-005`                                                                                                  |
+| `AWS_BUCKET`                                                                                           | nama bucket B2 (boleh privat; foto dilayani lewat route `/media/{path}`)                                                               |
+| `AWS_ENDPOINT`                                                                                         | `https://s3.<region>.backblazeb2.com`, contoh `https://s3.us-east-005.backblazeb2.com`                                                  |
+| `AWS_USE_PATH_STYLE_ENDPOINT`                                                                          | `true`                                                                                                                                  |
 
 ## Keamanan
 

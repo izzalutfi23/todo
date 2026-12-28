@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\FileStorageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 
 class SettingsController extends Controller
@@ -22,7 +22,7 @@ class SettingsController extends Controller
     /**
      * Update admin profile.
      */
-    public function updateProfile(Request $request)
+    public function updateProfile(Request $request, FileStorageService $files)
     {
         $request->validate([
             'name' => 'required|string|max:255',
@@ -32,6 +32,7 @@ class SettingsController extends Controller
         ]);
 
         $user = auth()->user();
+        $oldPhoto = $user->photo;
 
         DB::beginTransaction();
         try {
@@ -43,13 +44,7 @@ class SettingsController extends Controller
 
             // Handle photo upload
             if ($request->hasFile('photo')) {
-                // Delete old photo if exists
-                if ($user->photo && Storage::exists($user->photo)) {
-                    Storage::delete($user->photo);
-                }
-
-                $path = $request->file('photo')->store('photos', 'public');
-                $data['photo'] = $path;
+                $data['photo'] = $files->upload($request->file('photo'), 'photos');
             }
 
             $user->update($data);
@@ -62,6 +57,10 @@ class SettingsController extends Controller
                 ->log('Admin updated profile');
 
             DB::commit();
+
+            if ($request->hasFile('photo')) {
+                $files->delete($oldPhoto);
+            }
 
             return redirect()->back()->with('success', 'Profile updated successfully');
         } catch (\Exception $e) {

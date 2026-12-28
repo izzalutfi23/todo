@@ -17,6 +17,24 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Media Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk yang dipakai untuk file upload aplikasi (foto profil).
+    | Default ke `s3` yang diarahkan ke Backblaze B2 (bucket privat).
+    |
+    */
+
+    'media_disk' => env('MEDIA_DISK', 's3'),
+
+    /*
+    | Folder yang boleh diakses publik lewat route `/media/{path}`.
+    */
+
+    'public_media_prefixes' => ['profiles/', 'photos/'],
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -56,8 +74,12 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
+            'visibility' => 'private',
+            'throw' => true,
             'report' => false,
+            // Backblaze B2 menolak checksum default AWS SDK PHP versi baru.
+            'request_checksum_calculation' => 'when_required',
+            'response_checksum_validation' => 'when_required',
         ],
 
     ],

@@ -44,7 +44,7 @@
                     <div class="flex items-start mb-6">
                         <div class="w-20 h-20 rounded-full bg-primary flex items-center justify-center overflow-hidden">
                             @if(auth()->user()->photo)
-                                <img src="{{ asset('storage/' . auth()->user()->photo) }}" alt="Profile Photo" class="w-full h-full object-cover">
+                                <img src="{{ auth()->user()->photo_url }}" alt="Profile Photo" class="w-full h-full object-cover">
                             @else
                                 <span class="text-white text-2xl font-bold">{{ substr(auth()->user()->name, 0, 1) }}</span>
                             @endif

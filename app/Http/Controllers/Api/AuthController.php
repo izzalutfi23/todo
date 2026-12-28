@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Log;
@@ -103,7 +102,7 @@ class AuthController extends Controller
 
         $userData = $user->toArray();
         if (!empty($userData['photo'])) {
-            $userData['photo'] = url(Storage::url($userData['photo']));
+            $userData['photo'] = $user->photo_url;
         }
 
         return response()->json([
@@ -122,7 +121,7 @@ class AuthController extends Controller
         $user = $request->user();
         $userData = $user->toArray();
         if (!empty($userData['photo'])) {
-            $userData['photo'] = url(Storage::url($userData['photo']));
+            $userData['photo'] = $user->photo_url;
         }
 
         return response()->json([

@@ -160,7 +160,7 @@
                             </div>
                             <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                                 @if($user->photo)
-                                    <img src="{{ asset('storage/' . $user->photo) }}" alt="{{ $user->name }}" class="w-full h-full rounded-full object-cover">
+                                    <img src="{{ $user->photo_url }}" alt="{{ $user->name }}" class="w-full h-full rounded-full object-cover">
                                 @else
                                     <span class="text-white font-semibold">{{ substr($user->name, 0, 1) }}</span>
                                 @endif

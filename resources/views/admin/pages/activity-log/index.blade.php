@@ -137,7 +137,7 @@
                                 <div class="flex items-center">
                                     <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                                         @if($activity->causer && $activity->causer->photo)
-                                            <img src="{{ asset('storage/' . $activity->causer->photo) }}" alt="{{ $activity->causer->name }}" class="w-full h-full rounded-full object-cover">
+                                            <img src="{{ $activity->causer->photo_url }}" alt="{{ $activity->causer->name }}" class="w-full h-full rounded-full object-cover">
                                         @elseif($activity->causer)
                                             <span class="text-white text-xs font-semibold">{{ substr($activity->causer->name, 0, 1) }}</span>
                                         @else

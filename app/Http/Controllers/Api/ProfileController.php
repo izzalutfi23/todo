@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\FileStorageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class ProfileController extends Controller
@@ -40,7 +40,7 @@ class ProfileController extends Controller
         ], 200);
     }
 
-    public function updatePhoto(Request $request)
+    public function updatePhoto(Request $request, FileStorageService $files)
     {
         $validator = Validator::make($request->all(), [
             'photo' => 'required|image|mimes:jpeg,png,jpg|max:5000',
@@ -55,22 +55,21 @@ class ProfileController extends Controller
         }
 
         $user = $request->user();
+        $oldPhoto = $user->photo;
 
-        if ($user->photo) {
-            Storage::disk('public')->delete($user->photo);
-        }
+        $path = $files->upload($request->file('photo'), 'profiles');
 
-        $path = $request->file('photo')->store('profiles', 'public');
-        
         $user->update([
             'photo' => $path
         ]);
+
+        $files->delete($oldPhoto);
 
         return response()->json([
             'status' => true,
             'message' => 'Foto profil berhasil diperbarui',
             'data' => [
-                'photo_url' => asset('storage/' . $path)
+                'photo_url' => $user->photo_url
             ]
         ], 200);
     }

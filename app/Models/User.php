@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Services\FileStorageService;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -31,6 +32,22 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    /**
+     * URL foto profil yang siap dipakai di <img>.
+     *
+     * Kolom `photo` menyimpan path relatif pada disk media (Backblaze B2),
+     * contoh: `profiles/abc.jpg`. Data dari provider OAuth bisa berupa URL
+     * absolut, jadi keduanya ditangani di sini.
+     */
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if (empty($this->photo)) {
+            return null;
+        }
+
+        return app(FileStorageService::class)->url($this->photo);
     }
 
     public function getActivitylogOptions(): LogOptions
