@@ -28,9 +28,17 @@ return [
     |
     */
 
-    'private_key' => env('PASSPORT_PRIVATE_KEY'),
+    // 'private_key' => env('PASSPORT_PRIVATE_KEY'),
 
-    'public_key' => env('PASSPORT_PUBLIC_KEY'),
+    // 'public_key' => env('PASSPORT_PUBLIC_KEY'),
+
+    'private_key' => env('PASSPORT_PRIVATE_KEY_BASE64')
+        ? base64_decode(env('PASSPORT_PRIVATE_KEY_BASE64'))
+        : null,
+
+    'public_key' => env('PASSPORT_PUBLIC_KEY_BASE64')
+        ? base64_decode(env('PASSPORT_PUBLIC_KEY_BASE64'))
+        : null,
 
     /*
     |--------------------------------------------------------------------------
