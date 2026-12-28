@@ -24,7 +24,7 @@
             Terima kasih, email Anda telah berhasil diverifikasi. Akun Anda sekarang sudah aktif sepenuhnya.
         </p>
         
-        <a href="http://localhost:3000/login" class="inline-block w-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1">
+        <a href="{{ config('app.frontend_url') }}/login" class="inline-block w-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1">
             Masuk ke Aplikasi
         </a>
 

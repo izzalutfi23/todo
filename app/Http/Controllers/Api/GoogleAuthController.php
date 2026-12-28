@@ -49,7 +49,7 @@ class GoogleAuthController extends Controller
 
             $token = $user->createToken('auth_token')->accessToken;
 
-            $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000') . '/auth/callback?token=' . $token;
+            $frontendUrl = config('app.frontend_url') . '/auth/callback?token=' . $token;
 
             return redirect()->away($frontendUrl);
 

@@ -18,7 +18,7 @@
         <h2 class="text-2xl font-bold text-gray-800 mb-2">Berhasil!</h2>
         <p class="text-gray-500 mb-8">Password Anda telah berhasil diperbarui. Silakan kembali ke aplikasi untuk login.</p>
         
-        <a href="http://localhost:3000/login" class="inline-block w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">
+        <a href="{{ config('app.frontend_url') }}/login" class="inline-block w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">
             Kembali ke Aplikasi Login
         </a>
     </div>

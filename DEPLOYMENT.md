@@ -27,22 +27,29 @@ Cek setelah deploy: `php artisan migrate:status`, `php artisan route:list`, buka
 
 ## `.env` yang diganti
 
-| Key | Production |
-|---|---|
-| `APP_ENV` | `production` |
-| `APP_DEBUG` | `false` |
-| `APP_URL` | `https://domain-production` (dipakai link verifikasi email, reset password, URL foto `asset('storage/...')`) |
-| `APP_NAME` | nama app |
-| `APP_KEY` | `php artisan key:generate --force` (atau samakan dengan lokal jika data terenkripsi ikut di-copy) |
-| `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | kredensial DB production |
-| `MAIL_HOST` / `MAIL_PORT` / `MAIL_USERNAME` / `MAIL_PASSWORD` / `MAIL_FROM_ADDRESS` / `MAIL_FROM_NAME` | SMTP production (catatan: `MAIL_ENCRYPTION` tidak dibaca Laravel 13, bisa dihapus) |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REDIRECT_URI` | kredensial Google production; redirect URI harus `https://domain-production/api/auth/google/callback` dan didaftarkan di Google Console |
-| `FRONTEND_URL` | **tambah baru** — dipakai `GoogleAuthController` untuk redirect `{FRONTEND_URL}/auth/callback?token=...` |
-| `LOG_LEVEL` | `error` atau `warning` |
-| `SESSION_SECURE_COOKIE` | `true` kalau HTTPS |
-| `QUEUE_CONNECTION` | `sync` (atau tetap `database` tapi worker tidak perlu) |
+| Key                                                                                                    | Production                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_ENV`                                                                                              | `production`                                                                                                                            |
+| `APP_DEBUG`                                                                                            | `false`                                                                                                                                 |
+| `APP_URL`                                                                                              | `https://domain-production` (dipakai link verifikasi email, reset password, URL foto `asset('storage/...')`)                            |
+| `APP_NAME`                                                                                             | nama app                                                                                                                                |
+| `APP_KEY`                                                                                              | `php artisan key:generate --force` (atau samakan dengan lokal jika data terenkripsi ikut di-copy)                                       |
+| `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD`                                              | kredensial DB production                                                                                                                |
+| `MAIL_HOST` / `MAIL_PORT` / `MAIL_USERNAME` / `MAIL_PASSWORD` / `MAIL_FROM_ADDRESS` / `MAIL_FROM_NAME` | SMTP production (catatan: `MAIL_ENCRYPTION` tidak dibaca Laravel 13, bisa dihapus)                                                      |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REDIRECT_URI`                                    | kredensial Google production; redirect URI harus `https://domain-production/api/auth/google/callback` dan didaftarkan di Google Console |
+| `FRONTEND_URL`                                                                                         | **tambah baru** — URL frontend (`https://frontend-production`), dipakai untuk redirect Google `{FRONTEND_URL}/auth/callback?token=...` dan link login di halaman verifikasi & reset password |
+| `LOG_LEVEL`                                                                                            | `error` atau `warning`                                                                                                                  |
+| `SESSION_SECURE_COOKIE`                                                                                | `true` kalau HTTPS                                                                                                                      |
+| `QUEUE_CONNECTION`                                                                                     | `sync` (atau tetap `database` tapi worker tidak perlu)                                                                                  |
 
 ## Keamanan
 
 - `.env` lokal berisi app password Gmail & Google client secret — jangan di-commit; sebaiknya rotate app password tersebut.
 - `public/storage` symlink dan `storage/oauth-*.key` tidak ikut git — harus dibuat di server.
+
+<!-- Wesmer -->
+
+PASSPORT_PRIVATE_KEY_BASE64
+base64 < storage/oauth-private.key | tr -d '\n'
+PASSPORT_PUBLIC_KEY_BASE64
+base64 < storage/oauth-public.key | tr -d '\n'
