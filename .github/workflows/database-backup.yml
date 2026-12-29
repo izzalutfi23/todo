@@ -1,0 +1,27 @@
+name: Database Backup
+
+on:
+  schedule:
+    # 02:00 WIB (19:00 UTC) setiap hari
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger backup endpoint
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$BACKUP_TOKEN" ]; then
+            echo "Secret APP_URL dan BACKUP_TOKEN wajib diisi di repository settings."
+            exit 1
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            --max-time 600 \
+            -X POST "${APP_URL%/}/api/internal/backup/run" \
+            -H "Accept: application/json" \
+            -H "X-Backup-Token: ${BACKUP_TOKEN}"

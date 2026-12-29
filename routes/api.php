@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\TargetController;
 use App\Http\Controllers\Api\TaskController;
 use App\Http\Controllers\Api\NoteController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Internal\BackupController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -72,3 +73,6 @@ Route::middleware('auth:api')->group(function () {
 Route::get('/email/verify/{id}/{hash}', [VerificationController::class, 'verify'])
     ->middleware(['signed'])
     ->name('verification.verify');
+
+// Internal: dipanggil cron (GitHub Actions) dengan header X-Backup-Token.
+Route::post('/internal/backup/run', [BackupController::class, 'run']);
