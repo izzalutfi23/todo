@@ -2,8 +2,8 @@ name: Database Backup
 
 on:
   schedule:
-    # 02:00 WIB (19:00 UTC) setiap hari
-    - cron: '0 19 * * *'
+    # 02:07 WIB (19:07 UTC) setiap hari — hindari menit 0 yang padat di GitHub Actions
+    - cron: '7 19 * * *'
   workflow_dispatch:
 
 jobs:

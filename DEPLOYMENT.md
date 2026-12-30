@@ -50,7 +50,7 @@ Cek setelah deploy: `php artisan migrate:status`, `php artisan route:list`, buka
 
 ## Auto Backup Database ke Google Drive
 
-Mekanisme: cron GitHub Actions (`.github/workflows/database-backup.yml`, tiap hari 02:00 WIB) memanggil `POST /api/internal/backup/run` dengan header `X-Backup-Token`. Endpoint men-dump seluruh tabel MySQL (pure PHP, tanpa `mysqldump`), meng-gzip, upload ke Google Drive (folder privat), lalu menghapus backup lama di luar `BACKUP_RETENTION`.
+Mekanisme: cron GitHub Actions (`.github/workflows/database-backup.yml`, tiap hari 02:07 WIB) memanggil `POST /api/internal/backup/run` dengan header `X-Backup-Token`. Endpoint men-dump seluruh tabel MySQL (pure PHP, tanpa `mysqldump`), meng-gzip, upload ke Google Drive (folder privat), lalu menghapus backup lama di luar `BACKUP_RETENTION`.
 
 ### 1. Google Cloud (sekali saja)
 
